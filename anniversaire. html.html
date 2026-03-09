@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joyeux Anniversaire Lafatra ❤️</title>
+  <style>
+    /* ===== STYLES GÉNÉRAUX ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(145deg, #0b0c1e 0%, #1a1f35 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ===== FOND ANIMÉ AVEC CŒURS ===== */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0;
+      color: #ff69b4;
+      filter: drop-shadow(0 0 10px #ff1493);
+      animation: floatHeart 8s linear infinite;
+      bottom: -50px;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Étoiles en fond */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 105, 180, 0.4);
+      border-radius: 50px 20px 50px 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 105, 180, 0.3) inset;
+      padding: 40px 30px;
+      position: relative;
+      z-index: 10;
+      animation: containerGlow 3s infinite alternate;
+    }
+
+    @keyframes containerGlow {
+      0% { box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 105, 180, 0.2) inset; }
+      100% { box-shadow: 0 25px 60px rgba(255, 105, 180, 0.4), 0 0 0 4px rgba(255, 105, 180, 0.5) inset; }
+    }
+
+    /* ===== ZONE GÂTEAU AVEC ANIMATIONS ===== */
+    .cake-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 40px;
+      perspective: 1000px;
+    }
+
+    .cake {
+      position: relative;
+      width: 280px;
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.6));
+      transform-style: preserve-3d;
+      animation: cakeFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes cakeFloat {
+      0%, 100% { transform: translateY(0) rotateX(5deg); }
+      50% { transform: translateY(-15px) rotateX(0deg); }
+    }
+
+    /* Bougies */
+    .candles {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: -8px;
+      z-index: 5;
+    }
+
+    .candle {
+      width: 22px;
+      height: 70px;
+      background: linear-gradient(135deg, #f1c4c4, #f7a8a8);
+      border-radius: 8px 8px 5px 5px;
+      position: relative;
+      box-shadow: 0 -5px 0 #d88, 0 10px 10px rgba(0,0,0,0.3);
+      transform-origin: bottom center;
+      animation: candleWiggle 3s infinite alternate;
+    }
+
+    .candle:nth-child(1) { animation-delay: 0.1s; }
+    .candle:nth-child(2) { animation-delay: 0.4s; }
+    .candle:nth-child(3) { animation-delay: 0.7s; }
+
+    @keyframes candleWiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(0.5deg); }
+      75% { transform: rotate(-0.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .flame {
+      width: 16px;
+      height: 26px;
+      background: radial-gradient(circle at 50% 0%, #ffd966, #ff944d, #ff5e00);
+      border-radius: 50% 50% 35% 35%;
+      position: absolute;
+      top: -24px;
+      left: 3px;
+      transform: rotate(-5deg);
+      box-shadow: 0 -8px 15px #ffae42;
+      animation: flicker 0.4s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); opacity: 0.9; }
+      100% { transform: scale(1.1) rotate(3deg); opacity: 1; box-shadow: 0 -10px 20px #ffaa33; }
+    }
+
+    /* Étages du gâteau */
+    .layer {
+      width: 100%;
+      border-radius: 20px 20px 10px 10px;
+      box-shadow: 0 8px 0 #7a4c3d, 0 15px 20px rgba(0,0,0,0.4);
+      animation: layerPop 0.8s ease-out;
+    }
+
+    .layer1 {
+      height: 70px;
+      background: linear-gradient(145deg, #e6b17a, #c28a5c);
+      width: 260px;
+      border-bottom: 4px solid #ac6f48;
+    }
+
+    .layer2 {
+      height: 80px;
+      background: linear-gradient(145deg, #f5cba0, #dba574);
+      width: 220px;
+      margin-top: -10px;
+      border-bottom: 4px solid #b67e54;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      color: #ffd966;
+      text-shadow: 2px 2px 0 #b45f2b;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .layer2::before {
+      content: "❤️";
+      position: absolute;
+      font-size: 24px;
+      left: 10px;
+      top: 10px;
+      opacity: 0.6;
+      animation: confettiSpin 4s linear infinite;
+    }
+
+    .layer2::after {
+      content: "✨";
+      position: absolute;
+      font-size: 24px;
+      right: 10px;
+      bottom: 10px;
+      opacity: 0.6;
+      animation: confettiSpin 3s reverse infinite;
+    }
+
+    @keyframes confettiSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .layer3 {
+      height: 60px;
+      background: linear-gradient(145deg, #dba574, #b87145);
+      width: 180px;
+      margin-top: -10px;
+      border-bottom: 4px solid #8f5736;
+    }
+
+    .plate {
+      width: 300px;
+      height: 20px;
+      background: radial-gradient(circle at 20% 30%, #ddd, #aaa);
+      border-radius: 50%;
+      margin-top: -8px;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+      animation: plateShine 3s infinite;
+    }
+
+    @keyframes plateShine {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.2); }
+    }
+
+    /* ===== TEXTE AVEC EFFET MACHINE À ÉCRIRE ===== */
+    .message {
+      text-align: center;
+      color: #fff4e0;
+      padding: 20px;
+      background: rgba(10, 5, 20, 0.4);
+      border-radius: 60px 20px 60px 20px;
+      border: 1px solid #ff69b4;
+      margin: 30px 0;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffe6b0, #ffb347, #ff69b4, #ffe6b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 10px #ff1493;
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+      animation: titleGlow 2s infinite;
+    }
+
+    @keyframes titleGlow {
+      0% { filter: drop-shadow(0 0 2px #ff69b4); }
+      50% { filter: drop-shadow(0 0 15px #ff1493); }
+    }
+
+    .typewriter-container {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      min-height: 300px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      border-radius: 50px 10px 50px 10px;
+      border-left: 6px solid #ff69b4;
+      border-right: 6px solid #ff69b4;
+      margin: 15px 0;
+      text-align: left;
+      color: #fdecd0;
+      font-family: 'Courier New', monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 4px;
+      height: 1.3rem;
+      background-color: #ff69b4;
+      margin-left: 5px;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .signature {
+      margin-top: 30px;
+      font-size: 2rem;
+      font-family: 'Brush Script MT', cursive;
+      color: #ffb778;
+      text-align: right;
+      text-shadow: 3px 3px 0 #793f0e;
+      border-top: 2px dashed #ff69b4;
+      padding-top: 20px;
+      animation: signFloat 3s infinite;
+    }
+
+    @keyframes signFloat {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-8px); }
+    }
+
+    /* ===== BOUTON MAGIQUE ===== */
+    .surprise-btn {
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      border: none;
+      color: white;
+      font-size: 1.7rem;
+      font-weight: bold;
+      padding: 18px 40px;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 10px 0 #b33f6b, 0 10px 30px #ff69b4;
+      transition: all 0.1s ease;
+      margin: 20px auto 10px;
+      display: block;
+      letter-spacing: 2px;
+      border: 2px solid #ffe68f;
+    }
+
+    .surprise-btn:active {
+      transform: translateY(8px);
+      box-shadow: 0 5px 0 #b33f6b, 0 10px 30px #ff69b4;
+    }
+
+    .surprise-btn:hover {
+      background: linear-gradient(45deg, #ff1493, #ff69b4);
+      box-shadow: 0 10px 0 #b33f6b, 0 15px 40px #ff1493;
+    }
+
+    /* Confettis */
+    .confetti {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background-color: #ff69b4;
+      top: -20px;
+      z-index: 9999;
+      opacity: 0.8;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      animation: confettiFall 4s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Adaptatif */
+    @media (max-width: 600px) {
+      h1 { font-size: 2.5rem; }
+      .typewriter-container { font-size: 1rem; }
+      .cake { transform: scale(0.8); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Étoiles de fond -->
+<div class="stars" id="stars"></div>
+
+<!-- Cœurs flottants -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<div class="container">
+  <!-- Section du gâteau animé -->
+  <div class="cake-section">
+    <div class="cake">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="layer layer1"></div>
+      <div class="layer layer2">🎂</div>
+      <div class="layer layer3"></div>
+      <div class="plate"></div>
+    </div>
+  </div>
+
+  <!-- Message d'anniversaire personnalisé avec machine à écrire -->
+  <div class="message">
+    <h1>❤️ Joyeux Anniversaire Lafatra ❤️</h1>
+    <div class="typewriter-container" id="typewriterText">
+      <span id="text-content"></span>
+      <span class="typewriter-cursor" id="cursor"></span>
+    </div>
+    <div class="signature">
+      Avec tout mon amour, <br> Ton ami Faïssol 💖
+    </div>
+  </div>
+
+  <!-- Bouton pour lancer une pluie de confettis -->
+  <button class="surprise-btn" id="confettiButton">🎉 Envoie de la magie 🎉</button>
+</div>
+
+<script>
+  (function() {
+    // ===== GÉNÉRATION DES ÉTOILES =====
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 3 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 5 + 's';
+      star.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // ===== GÉNÉRATION DES CŒURS FLOTTANTS =====
+    const heartsContainer = document.getElementById('floatingHearts');
+    const heartSymbols = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '🖤', '🩵'];
+    
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+      heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heartsContainer.appendChild(heart);
+      
+      // Supprimer après animation pour éviter trop d'éléments
+      setTimeout(() => {
+        heart.remove();
+      }, 15000);
+    }
+    
+    // Créer des cœurs toutes les 500ms
+    setInterval(createHeart, 500);
+    
+    // ===== EFFET MACHINE À ÉCRIRE =====
+    const textElement = document.getElementById('text-content');
+    const cursor = document.getElementById('cursor');
+    
+    // Le texte long et touchant (avec les prénoms)
+    const fullText = `Ma chère Lafatra,
+
+Aujourd'hui, le monde est un peu plus lumineux, car il célèbre la merveilleuse personne que tu es. Ce gâteau (virtuel mais préparé avec le cœur) est à la hauteur de ta grandeur : plusieurs étages de bonheur, des bougies qui dansent comme mon cœur quand je pense à toi, et une étincelle qui ne s'éteint jamais, tout comme ton âme.
+
+Lafatra, ton prénom résonne comme une mélodie douce. Derrière chaque lettre, il y a une anecdote, un éclat de rire, un moment précieux gravé. Avec toi, la vie a cette saveur particulière, faite de paillettes et de vérité. Je te souhaite un chemin parsemé de rêves réalisés, de rencontres magiques et de bonheur simple mais vrai.
+
+Pour ton anniversaire, je ne pourrai pas être à tes côtés physiquement peut-être, mais sache que chaque mot ici est un morceau de mon cœur que je dépose dans ce gâteau. Souffle tes bougies avec force : que tous tes vœux se réalisent, qu'ils volent aussi haut que ton imagination. Tu mérites tout le bonheur du monde, et bien plus encore.
+
+Alors ce soir, en regardant les étoiles (ou en admirant celles que j'ai mises sur cette page), souviens-toi que quelqu'un, quelque part, pense à toi avec une immense tendresse. Merci d'être toi, Lafatra. Merci pour tout.`;
+    
+    let index = 0;
+    
+    function typeWriter() {
+      if (index < fullText.length) {
+        textElement.innerHTML += fullText.charAt(index);
+        index++;
+        setTimeout(typeWriter, 50); // Vitesse de frappe (50ms par caractère)
+      } else {
+        // Texte terminé, on garde le curseur qui clignote
+        cursor.style.animation = 'blink 1s infinite';
+      }
+    }
+    
+    // Démarrer l'effet machine à écrire après un petit délai
+    setTimeout(typeWriter, 500);
+    
+    // ===== CONFETTIS ET SURPRISE =====
+    const button = document.getElementById('confettiButton');
+    
+    function createConfetti() {
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          
+          // Apparence aléatoire
+          const colors = ['#ff69b4', '#ff1493', '#ffb347', '#ff6f61', '#77dd77', '#fdfd96'];
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.width = Math.random() * 16 + 6 + 'px';
+          confetti.style.height = Math.random() * 16 + 6 + 'px';
+          confetti.style.animationDuration = Math.random() * 3 + 3 + 's';
+          confetti.style.animationDelay = Math.random() * 0.5 + 's';
+          
+          document.body.appendChild(confetti);
+          
+          // Nettoyage après animation
+          setTimeout(() => {
+            confetti.remove();
+          }, 7000);
+        }, i * 30);
+      }
+    }
+
+    button.addEventListener('click', function() {
+      createConfetti();
+      // Animation bonus : les bougies scintillent plus fort
+      document.querySelectorAll('.flame').forEach(flame => {
+        flame.style.animation = 'flicker 0.1s infinite alternate';
+        flame.style.boxShadow = '0 -15px 25px #ffaa33';
+      });
+      // Message surprise
+      const msg = document.createElement('div');
+      msg.textContent = '✨✨ JOYEUX ANNIVERSAIRE LAFATRA ✨✨';
+      msg.style.position = 'fixed';
+      msg.style.top = '30%';
+      msg.style.left = '50%';
+      msg.style.transform = 'translate(-50%, -50%)';
+      msg.style.background = 'rgba(255,105,180,0.9)';
+      msg.style.color = '#1a0033';
+      msg.style.fontSize = '2rem';
+      msg.style.fontWeight = 'bold';
+      msg.style.padding = '30px';
+      msg.style.borderRadius = '100px 20px';
+      msg.style.zIndex = '10000';
+      msg.style.boxShadow = '0 0 70px #ff69b4';
+      msg.style.animation = 'fadeInOut 2s forwards';
+      document.body.appendChild(msg);
+      setTimeout(() => msg.remove(), 2000);
+    });
+
+    // Style pour l'animation du message temporaire
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes fadeInOut {
+        0% { opacity: 0; transform: translate(-50%, -30%) scale(0.5); }
+        20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        100% { opacity: 0; transform: translate(-50%, -70%) scale(0.5); }
+      }
+    `;
+    document.head.appendChild(style);
+  })();
+</script>
+</body>
+</html>
